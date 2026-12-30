@@ -6,11 +6,15 @@ import streamlit as st
 import os
 import urllib.request
 
-SIMILARITY_FILE = "similarity.pkl"
-SIMILARITY_URL = (
-    "https://github.com/sandip7037/movies_recommended/"
-    "releases/download/v1.0/similarity.pkl"
-)
+
+import numpy as np
+
+@st.cache_data
+def load_similarity():
+    data = np.load("similarity_top25.npz")
+    return data["indices"], data["scores"]
+
+top_indices, top_scores = load_similarity()
 
 if not os.path.exists(SIMILARITY_FILE):
     urllib.request.urlretrieve(SIMILARITY_URL, SIMILARITY_FILE)
