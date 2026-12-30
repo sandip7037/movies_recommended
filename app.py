@@ -3,6 +3,17 @@ import pickle
 import pandas as pd
 import requests
 import streamlit as st
+import os
+import urllib.request
+
+SIMILARITY_FILE = "similarity.pkl"
+SIMILARITY_URL = (
+    "https://github.com/sandip7037/movies_recommended/"
+    "releases/download/v1.0/similarity.pkl"
+)
+
+if not os.path.exists(SIMILARITY_FILE):
+    urllib.request.urlretrieve(SIMILARITY_URL, SIMILARITY_FILE)
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 TMDB_API_KEY = "e9d59fb38b5da2b86f37fa05320f3ae8"
